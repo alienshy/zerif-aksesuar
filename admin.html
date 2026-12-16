@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/admin-manifest.json">
+  <meta name="theme-color" content="#3A1C3B">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin panel · AlienSh Company</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <section class="admin-screen" data-view="setup" hidden>
+    <div class="login-card">
+      <p class="admin-brand">Admin panel</p>
+      <h1>Baza qoşulmayıb</h1>
+      <p class="muted">Admin panel işləməsi üçün <code>js/config.js</code> faylında <code>SUPABASE_URL</code> və <code>SUPABASE_KEY</code> doldurulmalıdır.</p>
+    </div>
+  </section>
+
+  <section class="admin-screen" data-view="login" hidden>
+    <form class="login-card" data-login-form novalidate>
+      <p class="admin-brand" data-brand>Admin panel</p>
+      <h1>Daxil ol</h1>
+      <label class="field">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Parol</span>
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" data-login-error hidden></p>
+      <button class="button button-primary button-block" type="submit" data-login-button>Daxil ol</button>
+      <a class="back-link" href="index.html">Sayta qayıt</a>
+    </form>
+  </section>
+
+  <section class="admin-screen" data-view="noaccess" hidden>
+    <div class="login-card">
+      <p class="admin-brand">Admin panel</p>
+      <h1>İcazə yoxdur</h1>
+      <p class="muted"><span data-noaccess-email></span> hesabı admin siyahısında deyil. Mağaza sahibinin email-i ilə daxil ol.</p>
+      <button class="button button-outline button-block" type="button" data-signout>Çıxış</button>
+    </div>
+  </section>
+
+  <div class="admin-app" data-view="app" hidden>
+    <header class="admin-header">
+      <div class="admin-header-row">
+        <a class="logo" href="index.html" target="_blank" rel="noopener">
+          <span class="logo-name" data-brand>Zərif</span>
+          <span class="logo-descriptor">admin</span>
+        </a>
+        <nav class="tabs" role="tablist" aria-label="Bölmələr">
+          <button type="button" role="tab" class="tab" data-tab="products" aria-selected="true">Məhsullar</button>
+          <button type="button" role="tab" class="tab" data-tab="categories" aria-selected="false">Kateqoriyalar</button>
+          <button type="button" role="tab" class="tab" data-tab="settings" aria-selected="false">Mağaza məlumatları</button>
+        </nav>
+        <div class="admin-actions">
+          <a class="button button-quiet" href="index.html" target="_blank" rel="noopener">Sayta bax</a>
+          <button class="button button-outline" type="button" data-signout>Çıxış</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section data-panel="products" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h1>Məhsullar</h1>
+            <p class="muted" data-product-count></p>
+          </div>
+          <div class="panel-tools">
+            <label class="search">
+              <span class="visually-hidden">Məhsul axtar</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input type="search" placeholder="Məhsul axtar" data-product-search>
+            </label>
+            <button class="button button-primary" type="button" data-new-product>Yeni məhsul</button>
+          </div>
+        </div>
+        <ul class="rows" data-product-rows></ul>
+        <p class="empty-note" data-product-empty hidden>Hələ məhsul yoxdur. “Yeni məhsul” düyməsi ilə ilk məhsulu əlavə et.</p>
+      </section>
+
+      <section data-panel="categories" role="tabpanel" hidden>
+        <div class="panel-head">
+          <div>
+            <h1>Kateqoriyalar</h1>
+            <p class="muted">Saytdakı filtr düymələri. Sıra nömrəsi kiçik olan əvvəl göstərilir.</p>
+          </div>
+        </div>
+        <form class="add-category" data-add-category>
+          <label class="field">
+            <span>Yeni kateqoriya</span>
+            <input name="name" type="text" placeholder="məs: Şərflər" required>
+          </label>
+          <button class="button button-primary" type="submit">Əlavə et</button>
+        </form>
+        <ul class="rows" data-category-rows></ul>
+      </section>
+
+      <section data-panel="settings" role="tabpanel" hidden>
+        <div class="panel-head">
+          <div>
+            <h1>Mağaza məlumatları</h1>
+            <p class="muted">Burada dəyişdiyin hər şey saytda dərhal görünür.</p>
+          </div>
+        </div>
+        <form class="settings-form" data-settings-form novalidate>
+          <fieldset>
+            <legend>Ad və giriş mətni</legend>
+            <label class="field"><span>Mağazanın adı</span><input name="name" type="text" required maxlength="40"></label>
+            <label class="field"><span>Addan sonrakı kiçik söz</span><input name="descriptor" type="text" maxlength="40" placeholder="aksesuar"></label>
+            <label class="field wide"><span>Əsas başlıq</span><input name="hero_title" type="text" maxlength="80"></label>
+            <label class="field wide"><span>Başlığın altındakı mətn</span><textarea name="hero_text" rows="3" maxlength="300"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Əlaqə və sifariş</legend>
+            <label class="field">
+              <span>WhatsApp nömrəsi (sifarişlər bura gəlir)</span>
+              <input name="whatsapp" type="tel" inputmode="numeric" placeholder="994501234567">
+              <small class="hint">Ölkə kodu ilə, yalnız rəqəmlər: 994 50 123 45 67 → 994501234567</small>
+              <small class="field-error" data-error="whatsapp">Nömrəni ölkə kodu ilə yaz, məsələn 994501234567.</small>
+            </label>
+            <label class="field"><span>Telefon (saytda göstərilir)</span><input name="phone" type="tel" placeholder="+994 50 123 45 67"></label>
+            <label class="field"><span>Instagram</span><input name="instagram" type="text" placeholder="zerif.aksesuar"></label>
+            <label class="field"><span>Ünvan</span><input name="address" type="text" placeholder="Bakı, Nizami küçəsi 10"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Çatdırılma</legend>
+            <label class="field"><span>Çatdırılma haqqı (₼)</span><input name="delivery_fee" type="number" min="0" step="0.5"></label>
+            <label class="field">
+              <span>Pulsuz çatdırılma (₼ və yuxarı)</span>
+              <input name="free_delivery_from" type="number" min="0" step="1">
+              <small class="hint">0 yazsan, çatdırılma heç vaxt pulsuz olmur.</small>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>“Çatdırılma və ödəniş” bölməsi</legend>
+            <div class="info-editor" data-info-editor></div>
+            <button class="button button-quiet" type="button" data-add-info>Bənd əlavə et</button>
+          </fieldset>
+
+          <div class="form-footer">
+            <p class="form-error" data-settings-error hidden></p>
+            <button class="button button-primary" type="submit">Yadda saxla</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="admin-dialog" data-product-dialog aria-labelledby="product-dialog-title">
+    <form class="dialog-form" data-product-form novalidate>
+      <div class="checkout-head">
+        <h2 id="product-dialog-title" data-product-dialog-title>Yeni məhsul</h2>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Bağla">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="image-picker">
+        <div class="image-preview" data-image-preview></div>
+        <div class="image-actions">
+          <label class="button button-outline file-button">
+            <input type="file" accept="image/jpeg,image/png,image/webp" data-image-input>
+            <span data-image-button-label>Şəkil seç</span>
+          </label>
+          <button class="button button-quiet" type="button" data-remove-image hidden>Şəkli sil</button>
+          <small class="hint">JPG, PNG və ya WEBP. Şəkil avtomatik kiçildilir.</small>
+          <small class="field-error" data-image-error></small>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Məhsulun adı</span>
+        <input name="name" type="text" maxlength="80" required>
+        <small class="field-error" data-error="name">Məhsulun adını yaz.</small>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Qiymət (₼)</span>
+          <input name="price" type="number" min="0" step="0.01" inputmode="decimal" required>
+          <small class="field-error" data-error="price">Qiyməti yaz.</small>
+        </label>
+        <label class="field">
+          <span>Köhnə qiymət <em>(endirim varsa)</em></span>
+          <input name="old_price" type="number" min="0" step="0.01" inputmode="decimal">
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span>Kateqoriya</span>
+          <select name="category_id" data-category-select></select>
+        </label>
+        <label class="field">
+          <span>Sıra</span>
+          <input name="sort" type="number" step="1">
+        </label>
+      </div>
+      <label class="field">
+        <span>Qısa təsvir <em>(istəyə bağlı)</em></span>
+        <textarea name="description" rows="2" maxlength="200" placeholder="məs: Təbii dəri, 3 bölməli"></textarea>
+      </label>
+      <div class="checks">
+        <label class="check"><input type="checkbox" name="is_active"> Saytda göstər</label>
+        <label class="check"><input type="checkbox" name="is_new"> “Yeni” nişanı</label>
+      </div>
+      <details class="fallback-art">
+        <summary>Şəkil olmayanda göstərilən təsvir</summary>
+        <div class="field-row">
+          <label class="field">
+            <span>Təsvir</span>
+            <select name="icon">
+              <option value="bag">Çanta</option>
+              <option value="chainbag">Zəncirli çanta</option>
+              <option value="watch">Saat</option>
+              <option value="steelwatch">Metal saat</option>
+              <option value="aviator">Pilot eynək</option>
+              <option value="round">Dairəvi eynək</option>
+              <option value="necklace">Boyunbağı</option>
+              <option value="earrings">Sırğa</option>
+              <option value="bracelet">Qolbaq</option>
+              <option value="phonecase">Telefon qabı</option>
+              <option value="belt">Kəmər</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Rəng</span>
+            <input name="color" type="color">
+          </label>
+        </div>
+      </details>
+
+      <p class="form-error" data-product-error hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close-dialog>Ləğv et</button>
+        <button class="button button-primary" type="submit" data-save-product>Yadda saxla</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialog small" data-confirm-dialog aria-labelledby="confirm-title">
+    <div class="dialog-form">
+      <h2 id="confirm-title" data-confirm-title>Silinsin?</h2>
+      <p class="muted" data-confirm-text></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-confirm-cancel>Ləğv et</button>
+        <button class="button button-danger" type="button" data-confirm-ok>Sil</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
