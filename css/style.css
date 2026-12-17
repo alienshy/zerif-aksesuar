@@ -324,7 +324,7 @@ button {
   font-size: 13px;
   font-weight: 600;
 }
-.cart-count[data-empty="true"] {
+.cart-count[data-zero="true"] {
   background: #ffffff29;
   color: var(--pearl);
 }
@@ -1099,7 +1099,19 @@ button {
     font-size: 16px;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 440px) {
+  .grid {
+    gap: 24px 10px;
+  }
+  .card-name {
+    font-size: 15px;
+  }
+  .card-body .button {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 319px) {
   .grid {
     grid-template-columns: 1fr;
   }

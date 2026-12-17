@@ -102,7 +102,7 @@
     return window.productIcon(p.icon, p.color);
   }
 
-  const addLabel = (n) => (n ? `Daha birini at (səbətdə ${n})` : "Səbətə at");
+  const addLabel = (n) => (n ? `Səbətdə ${n} · +1` : "Səbətə at");
 
   function cardHtml(p) {
     const inCart = cart[p.id] || 0;
@@ -144,7 +144,7 @@
   function renderCart() {
     const entries = Object.entries(cart);
     const count = cartCount();
-    $$("[data-cart-count]").forEach((el) => { el.textContent = count; el.dataset.empty = count === 0; });
+    $$("[data-cart-count]").forEach((el) => { el.textContent = count; el.dataset.zero = count === 0; });
 
     $("[data-cart-items]").innerHTML = entries.map(([id, q]) => {
       const p = byId(id);
